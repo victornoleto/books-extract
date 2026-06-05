@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# uv / virtualenv
+.venv/
+
+# Environment
+.env
+
+# Test / tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# OS
+.DS_Store
+
+# Generated output (when running the tool inside this repo)
+/books-extract/
+sample/books-extract/
+
+# Internal planning brief (kept local, not part of the repo)
+IDEA.md

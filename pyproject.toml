@@ -1,0 +1,50 @@
+[project]
+name = "books-extract"
+version = "0.1.0"
+description = "Extract and distill knowledge from a folder of PDF books into AI-optimized markdown."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Victor Noleto", email = "victornoleto95@gmail.com" }]
+keywords = ["pdf", "llm", "knowledge-extraction", "summarization", "books"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "rich>=13.0",
+    "python-slugify>=8.0",
+]
+
+[project.optional-dependencies]
+# Heavy extraction backends. Install with: uv sync --extra extract
+extract = [
+    "docling>=2.0",
+    "pymupdf4llm>=0.0.17",
+]
+
+[project.scripts]
+books-extract = "books_extract.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/victornoleto/books-extract"
+Repository = "https://github.com/victornoleto/books-extract"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/books_extract"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: end-to-end tests that run the real pipeline (deselect with -m 'not slow')",
+]
